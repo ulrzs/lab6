@@ -13,9 +13,9 @@ Find an unfinished program below that contains the appropriate types and the abo
 */
 
 #include <stdio.h>
-
+#include <string.h>
 typedef struct Date
-{ // Create a stuct definition, not an instance, it is a type. With typedef we give it a new name (struct Date-->Date
+{ // Create a struct definition, not an instance, it is a type. With typedef we give it a new name (struct Date-->Date
     int year, month, day;
 } Date;
 
@@ -48,32 +48,88 @@ int main()
         {"Mac, Donald", {1992, 4, 5}, 4},
     };
     /* name of competitor 0 - printf %s */
+    printf("%s",competitors[0].name);
+
     /* rank of competitor 2 */
+    printf("\n%d",competitors[2].rank);
+
     /* birth date of competitor 4, use the given function */
+    printf("\n");
+    Date_print(competitors[4].birth);
+
     /* the first letter of the name of competitor 1 (a string is an array of characters) */
+    printf("\n%c",competitors[1].name[0]);
+
     /* is competitor 1 among the best three? yes/no, may use ?: operator */
+    //condition ? expression_if_true : expression_if_false;
+    competitors[1].rank<=3 ? printf("\nYes.") : printf("\nNo");
+    printf("%s", competitors[1].rank<=3 ? "\nyes":"\nno");
+
     /* is competitor 4 faster than competitor 3? */
+    printf("%s", competitors[4].rank<competitors[3].rank ? "\nyes":"\nno");
+
     /* was competitor 1 born in the same year as competitor 2? */
+    printf("%s", competitors[1].birth.year==competitors[2].birth.year?"\nyes":"\nno");
+
     /* complete the Competitor_print() function,
-     * then print all data of competitor 1 */
-    /* Check if Abnorm, Al was competeing (using strcmp())
+       then print all data of competitor 1 */
+    printf("\n");
+    Competitor_print(competitors[1]);
+    /* Check if Abnorm, Al was competeing (using strcmp())*/
+    int competed=0;
+    for (int i = 0; i < 5; i++)
+    {
+        if (strcmp("Abnorm, Al",competitors[i].name)==0)
+        {
+            competed=1;
+        }
+    }
+    printf("%s",competed==1?"\ncompeted":"\ndidn't compete");
+
     /* Create a function to add a new competitor according to user's input (using scanf)*/
+
     /*Add a new competitor as 6th element (index 5)*/
+    competitors[5]=Competitor_read();
+
     /* at last print all data of all competitors. */
+    for (int i = 0; i < 6; i++)
+    {
+        Competitor_print(competitors[i]);
+    }
+    
 
     return 0;
 }
 void Date_print(Date d)
 {
-    /* print year, month and day */
+    printf("%02d.%02d.%d",d.month,d.day,d.year);
 }
 
 void Competitor_print(Competitor c)
 {
-    /* print all data of the competitor */
+    printf("Name: %s",c.name);
+    printf("\nBirth date: ");
+    Date_print(c.birth);
+    printf("\nRank: %d",c.rank);
+    printf("\n\n");
 }
 
 Competitor Competitor_read()
 {
     /* prompt the user the give details of a new competitor, create the new competitor and return with that!*/
+    
+    Competitor new;
+    printf("\nNew competitor:");
+    printf("\nName: ");
+    scanf("%s",new.name);
+    printf("Birth date: ");
+    printf("\n Year: ");
+    scanf("%d",&new.birth.year);
+    printf(" Month: ");
+    scanf("%d", &new.birth.month);
+    printf(" Day: ");
+    scanf("%d", &new.birth.day);
+    printf("Rank: ");
+    scanf("%d",&new.rank);
+    return new;
 }

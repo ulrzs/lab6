@@ -19,7 +19,9 @@ extend the program with the following:
 int main()
 {
     char str1[31], str2[31];
+    printf("1.:");
     scanf("%s", str1);
+    printf("2.:");
     scanf("%s", str2);
     // read from user here
     for (int i = 0; i < 31; i++)
@@ -30,5 +32,16 @@ int main()
     {
         printf("%dth letter='%c', code=%d\n", i, str2[i], str2[i]);
     }
+
+    printf("\nlength: %d",(int)strlen(str1));
+    printf("\ncompare: %d",strcmp(str1,str2));
+    strcpy(str2,str1);
+    printf("\ncopy,compare: %d",strcmp(str1,str2));
+    
+    char twostrings[62];
+    strcat(twostrings,str1);
+    strcat(twostrings,str2);
+    printf("\nConc: %s",twostrings);
+
     return 0;
 }
