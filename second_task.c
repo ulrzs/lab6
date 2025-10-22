@@ -13,9 +13,48 @@ All three parameters are real (floating point) numbers.
 */
 
 #include <stdio.h>
+#include <math.h>
+typedef struct
+{
+    float r;
+    float x, y;
+} circle;
+
+int overlap(circle c1, circle c2)
+{
+    float d = sqrt((c1.x - c2.x) * (c1.x - c2.x) + (c1.y - c2.y) * (c1.y - c2.y));
+    if (d < (c1.r + c2.r))
+    {
+        return 1;
+    }
+    else
+        return 0;
+}
+
+circle circle_read()
+{
+    circle new;
+    printf("Enter parameters of circle!\nRadius: ");
+    scanf("%f", &new.r);
+    printf("x-coord.: ");
+    scanf("%f", &new.x);
+    printf("y-coord.: ");
+    scanf("%f", &new.y);
+    return new;
+}
 
 int main()
 {
+    printf("Circle 1: \n");
+    circle c1 = circle_read();
+    printf("\nCircle 2: \n");
+    circle c2 = circle_read();
+    if (overlap(c1, c2))
+    {
+        printf("The circles overlap.");
+    }
+    else
+        printf("The circles don't overlap.");
 
     return 0;
 }
